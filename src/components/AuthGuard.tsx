@@ -11,6 +11,8 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/wallets", label: "Wallets" },
   { href: "/transactions", label: "Transactions" },
+  { href: "/categories", label: "Categories" },
+  { href: "/budgets", label: "Budgets" },
 ];
 
 export function AuthGuard({ children }: { children: ReactNode }) {
@@ -62,7 +64,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
               FinanceTracker
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-2 sm:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map((item) => {
                 const active = pathname === item.href;
                 return (
@@ -70,7 +72,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-md px-3.5 text-sm font-medium transition-colors ${
+                    className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
                       active
                         ? "bg-(--accent-tint) text-(--accent)"
                         : "text-(--ink-muted) hover:bg-(--surface-subtle) hover:text-(--ink)"
@@ -84,7 +86,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-(--ink-muted) md:inline">
+            <span className="hidden text-sm text-(--ink-muted) lg:inline">
               {user.name}
             </span>
             <button
@@ -99,7 +101,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
 
         <nav
           aria-label="Mobile navigation"
-          className="grid grid-cols-3 border-t border-(--rule) sm:hidden"
+          className="flex flex-wrap gap-1 border-t border-(--rule) px-4 py-2 md:hidden"
         >
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
@@ -108,7 +110,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 items-center justify-center border-r border-(--rule) last:border-r-0 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
                   active
                     ? "bg-(--accent-tint) text-(--accent)"
                     : "text-(--ink-muted) hover:bg-(--surface-subtle) hover:text-(--ink)"

@@ -3,3 +3,7 @@ export interface Category {
   name: string;
   createdAt?: string;
 }
+
+export interface CategoryPayload {
+  name: string;
+}
